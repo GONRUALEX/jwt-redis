@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: crud
+  datasource:
+    url: jdbc:mysql://localhost:3306/crud2?useSSL=false&serverTimezone=UTC&useLegacyDateTimeCode=false
+    username: user
+    password: user
+  jpa:
+    show-sql: true
+    hibernate: 
+      ddl-auto: update
+    properties:
+      hibernate: 
+      dialect: org.hibernate.dialect.MySQL5Dialect
+  data:
+    redis:
+      host: localhost
+      port: 6379
+jwt:
+  secret: secretsecretsecretsecretsecretsecretsecretsecretsecretsecretsecretsecret
+  expiration: 3600
+  refreshExpiration: 86400000
