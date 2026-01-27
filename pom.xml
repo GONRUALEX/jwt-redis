@@ -28,6 +28,11 @@
 	</scm>
 	<properties>
 		<java.version>21</java.version>
+
+    <sonar.projectKey>crud</sonar.projectKey>
+    <sonar.host.url>http://192.168.1.16:9000</sonar.host.url>
+    <sonar.login>${env.SONAR_TOKEN}</sonar.login> <!-- Opcional pero recomendado para pasar el token -->
+
 	</properties>
 	<dependencies>
 		<dependency>
@@ -91,9 +96,19 @@
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-data-redis</artifactId>
 </dependency>
+
 	</dependencies>
 
 	<build>
+	 <pluginManagement>
+        <plugins>
+            <plugin>
+                <groupId>org.sonarsource.scanner.maven</groupId>
+                <artifactId>sonar-maven-plugin</artifactId>
+                <version>3.11.0.3922</version> 
+            </plugin>
+        </plugins>
+    </pluginManagement>
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>

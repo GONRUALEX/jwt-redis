@@ -37,10 +37,16 @@ pipeline {
             steps {
                 echo 'Analyzing code with SonarQube...'
                 // El nombre 'Sonar-Local' debe coincidir con la config en Jenkins System
-                withSonarQubeEnv('SonarLocal') {
-                    // Ejecuta el escáner. Se asume que el token está inyectado automáticamente por la config global o usar -Dsonar.login
-                    sh 'mvn sonar:sonar'
-                }
+                withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+            
+            // withSonarQubeEnv se encarga de la URL del servidor
+            withSonarQubeEnv('Sonar-Local') {
+                
+                // Ahora Maven leerá la propiedad sonar.login del pom.xml,
+                // que a su vez tomará el valor de la variable de entorno que acabamos de inyectar.
+                sh 'mvn sonar:sonar'
+            }
+        }
             }
         }
 
