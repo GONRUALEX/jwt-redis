@@ -19,7 +19,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 public class JwtTokenFilter extends OncePerRequestFilter{
 
-	private final static Logger logger = LoggerFactory.getLogger(JwtTokenFilter.class);
+	private final static Logger loggerInfo = LoggerFactory.getLogger(JwtTokenFilter.class);
 	
 	@Autowired
 	JwtProvider jwtProvider;
@@ -39,7 +39,7 @@ public class JwtTokenFilter extends OncePerRequestFilter{
 				SecurityContextHolder.getContext().setAuthentication(auth);
 			}
 		}catch(Exception e) {
-			logger.error("fallo en el moetodo dofilter");
+			loggerInfo.error("fallo en el moetodo dofilter");
 		}
 		filterChain.doFilter(request, response);
 		

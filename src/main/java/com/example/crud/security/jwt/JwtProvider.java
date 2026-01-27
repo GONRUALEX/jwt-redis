@@ -24,7 +24,7 @@ import io.jsonwebtoken.security.Keys;
 @Component
 public class JwtProvider {
 
-	private final static Logger logger = LoggerFactory.getLogger(JwtProvider.class);
+	private final static Logger loggerInfo = LoggerFactory.getLogger(JwtProvider.class);
 	
 	@Value("${jwt.secret}")
 	private String secret;
@@ -51,15 +51,15 @@ public class JwtProvider {
 			Jwts.parser().verifyWith(key).build().parseSignedClaims(token);
 			return true;
 		}catch(MalformedJwtException e) {
-			logger.error("token mal formado");
+			loggerInfo.error("token mal formado");
 		}catch(UnsupportedJwtException e) {
-			logger.error("TOKEN NO SOPORTADO");
+			loggerInfo.error("TOKEN NO SOPORTADO");
 		}catch(ExpiredJwtException e) {
-			logger.error("token expirado");
+			loggerInfo.error("token expirado");
 		}catch(IllegalArgumentException e) {
-			logger.error("token vacio");
+			loggerInfo.error("token vacio");
 		}catch(io.jsonwebtoken.security.SignatureException e) {
-			logger.error("fail en la firma");
+			loggerInfo.error("fail en la firma");
 		}
 		return false;
 	}

@@ -54,7 +54,7 @@ pipeline {
             steps {
                 echo 'Checking Quality Gate results...'
                 // Espera a que SonarQube procese el reporte y devuelva OK o ERROR
-                timeout(time: 5, unit: 'MINUTES') {
+                timeout(time: 10, unit: 'MINUTES') {
                     waitForQualityGate abortPipeline: true
                 }
             }
