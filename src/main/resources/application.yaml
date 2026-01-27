@@ -1,8 +1,13 @@
+server:
+  port: 8081
 spring:
   application:
     name: crud
   datasource:
-    url: jdbc:mysql://localhost:3306/crud2?useSSL=false&serverTimezone=UTC&useLegacyDateTimeCode=false
+    #url: jdbc:mysql://${DB_HOST}/${DB_NAME}?useSSL=false
+    #username: ${DB_USERNAME}
+    #password: ${DB_PASSWORD}
+    url: jdbc:mysql://localhost:3306/crud2?useSSL=false
     username: user
     password: user
   jpa:

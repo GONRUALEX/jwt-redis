@@ -24,7 +24,7 @@ import com.example.crud.service.ProductoService;
 
 @RestController
 @RequestMapping("/producto")
-@CrossOrigin(origins="http://localhost:4200")
+@CrossOrigin
 public class ProductoController {
 	
 	@Autowired
