@@ -40,7 +40,7 @@ pipeline {
                 withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
             
             // withSonarQubeEnv se encarga de la URL del servidor
-            withSonarQubeEnv('Sonar-Local') {
+            withSonarQubeEnv('SonarLocal') {
                 
                 // Ahora Maven leerá la propiedad sonar.login del pom.xml,
                 // que a su vez tomará el valor de la variable de entorno que acabamos de inyectar.
