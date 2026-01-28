@@ -97,7 +97,7 @@ pipeline {
                             # 3. Arrancar nuevo contenedor
                             docker run -d \
                                 --name ${APP_NAME} \
-                                -p ${SERVER_PORT}:8080 \
+                                -p ${SERVER_PORT}:8081 \
                                 --restart always \
                                 ${DOCKER_IMAGE}:${DOCKER_TAG}
                         '
