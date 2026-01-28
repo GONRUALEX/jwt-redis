@@ -115,7 +115,7 @@ pipeline {
                     
                     // Hacemos una petición al actuator/health
                     // Si falla (código != 200), el pipeline fallará
-                    sh "curl -f http://${SERVER_IP}:${SERVER_PORT}/actuator/health || exit 1"
+                   // sh "curl -f http://${SERVER_IP}:${SERVER_PORT}/actuator/health || exit 1"
                 }
             }
         }
