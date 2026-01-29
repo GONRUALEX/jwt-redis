@@ -32,6 +32,21 @@ pipeline {
                 sh 'mvn clean package -DskipTests=false'
             }
         }
+        stage('Debug - Test Verification') {
+    steps {
+        echo 'Verificando tests y cobertura...'
+        sh '''
+            echo "=== Ejecutando tests ==="
+            mvn test
+            echo "\n=== Reporte de tests ==="
+            find target -name "*Test*.xml" -o -name "*surefire*.xml" | xargs ls -la || echo "No hay reportes de tests"
+            echo "\n=== Reporte de cobertura ==="
+            find target -name "jacoco.xml" -o -name "jacoco.exec" | xargs ls -la || echo "No hay reportes de cobertura"
+            echo "\n=== Archivos en target/site/ ==="
+            ls -la target/site/ || echo "No existe target/site"
+        '''
+    }
+}
 
         stage('SonarQube Analysis') {
             steps {
@@ -44,7 +59,18 @@ pipeline {
                 
                 // Ahora Maven leerá la propiedad sonar.login del pom.xml,
                 // que a su vez tomará el valor de la variable de entorno que acabamos de inyectar.
-                sh 'mvn sonar:sonar'
+                 sh '''
+                    # Fuerza ejecución de tests y genera reportes
+                    mvn clean org.jacoco:jacoco-maven-plugin:prepare-agent verify 
+                    
+                    # Ahora ejecuta Sonar con propiedades específicas
+                    mvn sonar:sonar \
+                        -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml \
+                        -Dsonar.tests=src/test \
+                        -Dsonar.test.inclusions=**/*Test.java \
+                        -Dsonar.junit.reportPaths=target/surefire-reports \
+                        -Dsonar.coverage.exclusions=**/test/**,**/*Test.java
+                '''
             }
         }
             }
