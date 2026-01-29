@@ -32,5 +32,10 @@ public class UsuarioService {
 		usuarioRepository.save(usuario);
 	}
 	
-
+	public class Calculadora {
+	    public int suma(int a, int b) {
+	        // Esto es lógica, Sonar detectará que hay líneas por cubrir
+	        return a + b;
+	    }
+	}
 }
